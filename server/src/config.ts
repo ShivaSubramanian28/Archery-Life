@@ -22,6 +22,8 @@ export const config = {
   mongoUri: env.MONGODB_URI || '',
   jwtSecret: env.JWT_SECRET || 'dev-insecure-secret',
   jwtExpiresIn: env.JWT_EXPIRES_IN || '7d',
+  /** Number of reverse proxies in front of the app (1 = Render/ngrok; 2 = Vercel rewrite → Render). */
+  trustProxy: env.TRUST_PROXY ? Math.max(0, Number(env.TRUST_PROXY) || 0) : 1,
   clientOrigin: (env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
   ai: {
     provider: (env.AI_PROVIDER || 'local') as 'anthropic' | 'local',

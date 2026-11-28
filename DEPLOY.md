@@ -118,6 +118,28 @@ Create a **private** repository and upload this folder (GitHub Desktop is the ea
 `mongodump --uri "mongodb://127.0.0.1:27027/archeryverse" --out backup` then
 `mongorestore --uri "<your Atlas string>" backup`.
 
+### Using Vercel? Read this first
+
+Vercel only hosts the **website** part. It **cannot run the ArcheryVerse server**, because the server needs a process that stays running for the database, daily sync, reminders and push notifications. If you deploy only to Vercel, sign-up and login fail with *"The ArcheryVerse server is not running at this address"*.
+
+**Easiest:** skip Vercel and use the Render address from step 3 above. That one address serves the website and the server.
+
+**To keep your Vercel address**, run the server on Render (steps 1–3 above), then point Vercel at it:
+
+1. In the project root, create **`vercel.json`** (replace the Render address with yours):
+   ```json
+   {
+     "buildCommand": "npm run build --workspace client",
+     "outputDirectory": "client/dist",
+     "rewrites": [
+       { "source": "/api/:path*", "destination": "https://archeryverse.onrender.com/api/:path*" },
+       { "source": "/((?!api/).*)", "destination": "/index.html" }
+     ]
+   }
+   ```
+2. On **Render**, add the environment variables `TRUST_PROXY` = `2` (Vercel and Render are both proxies) and `CLIENT_ORIGIN` = your Vercel address, e.g. `https://my-archery.vercel.app`.
+3. Redeploy both services. Check that `https://<your-vercel-address>/api/health` shows `{"ok":true,…}`.
+
 ---
 
 ## E. Docker (your own server)
@@ -140,6 +162,7 @@ The app runs on port **4000** with MongoDB 7 in a separate container (data kept 
 | `HTTPS_ONLY` | `true` only when served over https (cloud, ngrok-only). Leave `false` for Wi-Fi use via `http://`. |
 | `ADMIN_EMAILS` | Emails that become admins **when they register** (can trigger the official-data sync). |
 | `AI_PROVIDER` / `ANTHROPIC_API_KEY` / `AI_MODEL` | AI mentor. `local` = offline library answers (free). `anthropic` + an API key from **console.anthropic.com** = full AI answers (billed to that account). |
+| `TRUST_PROXY` | Number of proxies in front of the server: `1` (default; Render, ngrok) or `2` (Vercel forwarding to Render). |
 | `SYNC_ENABLED` / `SYNC_CRON` | Daily synchronisation with official World Archery sources (default 03:15 UTC). |
 | `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Push-notification keys. Leave empty to auto-generate (stored in `server/.data`). Set them on cloud hosts so push keeps working after redeploys. |
 

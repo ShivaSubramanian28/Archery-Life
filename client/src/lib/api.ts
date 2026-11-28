@@ -30,7 +30,13 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
     if (res.status === 401 && token) onUnauthorized?.();
     const fieldErrors = data?.details?.fieldErrors as Record<string, string[]> | undefined;
     const first = fieldErrors ? Object.values(fieldErrors).flat()[0] : undefined;
-    throw new ApiError(res.status, first ?? data?.error ?? `Request failed (${res.status})`, data?.details);
+    const raw = first ?? data?.error ?? data?.message;
+    const msg = typeof raw === 'string' ? raw
+      : typeof raw?.message === 'string' ? raw.message
+      : data === null && (res.status === 404 || res.status === 405)
+        ? 'The ArcheryVerse server is not running at this address (only the website was deployed). See DEPLOY.md.'
+        : `Request failed (${res.status})`;
+    throw new ApiError(res.status, msg, data?.details);
   }
   return data as T;
 }

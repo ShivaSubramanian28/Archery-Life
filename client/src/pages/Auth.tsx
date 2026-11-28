@@ -39,7 +39,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-md font-display text-5xl font-extrabold leading-tight text-white">Your daily path from first arrow to <span className="text-gold-400">competition archer</span>.</motion.h1>
             <div className="mt-10 grid max-w-md grid-cols-2 gap-4">
-              {[[<BookOpen key="b" />, '27 structured lessons'], [<Flame key="f" />, 'Daily streaks & XP'], [<Target key="t" />, 'Interactive scoring target'], [<Trophy key="tr" />, 'Badges & leaderboards']].map(([icon, text], i) => (
+              {[[<BookOpen key="b" />, '37 structured lessons'], [<Flame key="f" />, 'Daily streaks & XP'], [<Target key="t" />, 'Interactive scoring target'], [<Trophy key="tr" />, 'Badges & leaderboards']].map(([icon, text], i) => (
                 <div key={i} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-ink-300"><span className="text-gold-400 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>{text}</div>
               ))}
             </div>
