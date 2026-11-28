@@ -25,7 +25,8 @@
     "mongoose": "^8.24.11",
     "node-cron": "^4.6.0",
     "web-push": "^4.0.0",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
@@ -38,7 +39,6 @@
     "@types/supertest": "^7.2.1",
     "@types/web-push": "^3.6.4",
     "supertest": "^7.3.2",
-    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
   }

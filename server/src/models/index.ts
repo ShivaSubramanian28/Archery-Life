@@ -261,6 +261,8 @@ const quizAttemptSchema = new Schema({
   submittedAt: Date,
   status: { type: String, enum: ['started', 'submitted', 'expired'], default: 'started' },
   answers: Schema.Types.Mixed,
+  /** answers checked one-by-one for instant feedback; immutable once set */
+  locked: { type: Schema.Types.Mixed, default: {} },
   results: [{ _id: false, qid: String, correct: Boolean, topic: String }],
   correct: Number,
   total: Number,

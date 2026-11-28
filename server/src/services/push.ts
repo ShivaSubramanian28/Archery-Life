@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import type { Types } from 'mongoose';
 import { config, DATA_DIR } from '../config.js';
 import { User } from '../models/index.js';

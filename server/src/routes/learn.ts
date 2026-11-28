@@ -4,7 +4,7 @@ import { Lesson, LessonProgress, QuizAttempt, QuizQuestion } from '../models/ind
 import { ah, notFound } from '../lib/errors.js';
 import { type AuthedRequest } from '../lib/auth.js';
 import { isLessonUnlocked, roadmapFor } from '../services/learning.js';
-import { startQuiz, submitQuiz, weakTopics } from '../services/quiz.js';
+import { checkAnswer, startQuiz, submitQuiz, weakTopics } from '../services/quiz.js';
 import { GLOSSARY } from '../seed/content/glossary.js';
 
 export const learn = Router();
@@ -64,6 +64,13 @@ quiz.post('/:id/submit', ah(async (req, res) => {
   if (!/^[a-f0-9]{24}$/.test(req.params.id)) throw notFound('Quiz attempt not found');
   const { answers } = submitSchema.parse(req.body);
   res.json(await submitQuiz(uid(req), req.params.id, answers));
+}));
+
+const answerValue = z.union([z.number().int(), z.boolean(), z.array(z.number().int()).max(12), z.null()]);
+quiz.post('/:id/answer', ah(async (req, res) => {
+  if (!/^[a-f0-9]{24}$/.test(req.params.id)) throw notFound('Quiz attempt not found');
+  const { qid, answer } = z.object({ qid: z.string().max(80), answer: answerValue }).parse(req.body);
+  res.json(await checkAnswer(uid(req), req.params.id, qid, answer));
 }));
 
 quiz.get('/history', ah(async (req, res) => {

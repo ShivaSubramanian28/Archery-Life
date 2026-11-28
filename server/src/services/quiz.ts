@@ -153,6 +153,35 @@ export async function startQuiz(
   };
 }
 
+/**
+ * Instant feedback: grade a single question and lock the answer so it can't be changed.
+ * Not available in mock examinations (exam conditions).
+ */
+export async function checkAnswer(userId: Types.ObjectId, attemptId: string, qid: string, answer: unknown) {
+  const attempt = await QuizAttempt.findOne({ _id: attemptId, userId }, { kind: 1, status: 1, questionIds: 1, matchOrders: 1, expiresAt: 1 }).lean();
+  if (!attempt) throw notFound('Quiz attempt not found');
+  if (attempt.status !== 'started') throw conflict('This quiz has already been submitted');
+  if (attempt.kind === 'mock') throw badRequest('Feedback is shown at the end of a mock examination');
+  if (!attempt.questionIds.includes(qid)) throw badRequest('Question is not part of this quiz');
+  if (attempt.expiresAt && Date.now() > attempt.expiresAt.getTime() + 5_000) throw badRequest('Time is up');
+  // lock atomically: only the first answer for a question is accepted
+  const res = await QuizAttempt.updateOne(
+    { _id: attempt._id, status: 'started', [`locked.${qid}`]: { $exists: false } },
+    { $set: { [`locked.${qid}`]: answer ?? null } },
+  );
+  if (res.modifiedCount !== 1) throw conflict('This question has already been answered');
+  const q = (await QuizQuestion.findOne({ qid }).lean()) as Q | null;
+  if (!q) throw notFound('Question not found');
+  const order = ((attempt.matchOrders ?? {}) as Record<string, number[]>)[qid];
+  return {
+    qid,
+    correct: gradeQuestion(q, answer, order),
+    correctAnswer: q.type === 'match' ? (q.pairs ?? []).map((_, i) => (order ?? []).indexOf(i)) : q.answer,
+    explanation: q.explanation,
+    source: q.source,
+  };
+}
+
 export async function submitQuiz(userId: Types.ObjectId, attemptId: string, answers: Record<string, unknown>) {
   const attempt = await QuizAttempt.findOne({ _id: attemptId, userId });
   if (!attempt) throw notFound('Quiz attempt not found');
@@ -171,7 +200,9 @@ export async function submitQuiz(userId: Types.ObjectId, attemptId: string, answ
   const orders = (attempt.matchOrders ?? {}) as Record<string, number[]>;
   const review = attempt.questionIds.map((qid) => {
     const q = byId.get(qid)!;
-    const given = expired ? undefined : answers?.[qid];
+    const locked = (attempt.locked ?? {}) as Record<string, unknown>;
+    // answers locked in via instant feedback always count; others only if submitted in time
+    const given = qid in locked ? locked[qid] : expired ? undefined : answers?.[qid];
     const correct = q ? gradeQuestion(q, given, orders[qid]) : false;
     return {
       qid,

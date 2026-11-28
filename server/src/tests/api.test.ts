@@ -161,6 +161,26 @@ describe('learning, quiz & XP integrity', () => {
     expect(passXp).toBe(3);
   });
 
+  it('gives instant feedback, locks answers and refuses it in mock exams', async () => {
+    const s = await request(app).post('/api/quiz/start').set(auth(token)).send({ kind: 'practice', count: 5 });
+    const answers = await correctAnswers(s.body);
+    const q0 = s.body.questions[0].qid;
+    const fb = await request(app).post(`/api/quiz/${s.body.attemptId}/answer`).set(auth(token)).send({ qid: q0, answer: answers[q0] });
+    expect(fb.status).toBe(200);
+    expect(fb.body.correct).toBe(true);
+    expect(fb.body.explanation).toBeTruthy();
+    const change = await request(app).post(`/api/quiz/${s.body.attemptId}/answer`).set(auth(token)).send({ qid: q0, answer: null });
+    expect(change.status).toBe(409);
+    // the locked answer counts even if the final payload omits it
+    const sub = await request(app).post(`/api/quiz/${s.body.attemptId}/submit`).set(auth(token)).send({ answers: { ...answers, [q0]: null } });
+    expect(sub.body.review.find((r: { qid: string }) => r.qid === q0).correct).toBe(true);
+    const mock = await request(app).post('/api/quiz/start').set(auth(token)).send({ kind: 'mock', topic: 'rules' });
+    expect(mock.body.questions).toHaveLength(20);
+    expect(mock.body.timeLimitSec).toBe(900);
+    const nope = await request(app).post(`/api/quiz/${mock.body.attemptId}/answer`).set(auth(token)).send({ qid: mock.body.questions[0].qid, answer: 0 });
+    expect(nope.status).toBe(400);
+  });
+
   it('rejects implausibly fast submissions', async () => {
     process.env.QUIZ_MIN_MS_PER_QUESTION = '60000';
     const s = await request(app).post('/api/quiz/start').set(auth(token)).send({ kind: 'practice', count: 5 });
