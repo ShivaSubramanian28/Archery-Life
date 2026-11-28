@@ -47,7 +47,7 @@ export default function QuizHub() {
           <Card className="lg:col-span-2">
             <h2 className="mb-3 flex items-center gap-2 font-semibold text-white"><Zap className="h-4 w-4 text-gold-400" />Custom practice quiz</h2>
             <label className="label">Topic</label>
-            <div className="mb-4 flex flex-wrap gap-1.5">{TOPICS.map((t) => <button key={t} onClick={() => setTopic(t)} className={cx('chip normal-case', topic === t ? 'bg-gold-400 text-navy-950' : 'bg-white/10 text-ink-300 hover:bg-white/15')}>{TOPIC_LABELS[t]}</button>)}</div>
+            <div className="mb-4 flex flex-wrap gap-1.5">{TOPICS.map((t) => <button key={t} onClick={() => setTopic(t)} className={cx('chip-btn', topic === t ? 'bg-gold-400 text-navy-950' : 'bg-white/10 text-ink-300 hover:bg-white/15')}>{TOPIC_LABELS[t]}</button>)}</div>
             <div className="grid gap-4 sm:grid-cols-3">
               <div><label className="label">Questions</label><select className="input" value={count} onChange={(e) => setCount(Number(e.target.value))}>{[5, 10, 15, 20].map((n) => <option key={n}>{n}</option>)}</select></div>
               <div><label className="label">Difficulty</label><select className="input" value={difficulty} onChange={(e) => setDifficulty(Number(e.target.value))}><option value={0}>Any</option><option value={1}>Easy</option><option value={2}>Medium</option><option value={3}>Hard</option></select></div>
@@ -69,6 +69,7 @@ export default function QuizHub() {
                 <button className="btn-gold" disabled={busy} onClick={() => start({ kind: 'mock', topic: 'rules' })}><ClipboardCheck className="h-4 w-4" />Rules examination</button>
                 <button className="btn-ghost" disabled={busy} onClick={() => start({ kind: 'mock', topic: 'all' })}>General knowledge exam</button>
               </div>
+              <a href="/exam-guide" className="tap-link mt-1 text-xs font-semibold text-gold-300">Study the Exam Guide first →</a>
               <p className="mt-2 text-xs text-ink-500">Pass the rules exam to earn <strong className="text-ink-300">Rule Expert</strong>.</p>
             </Card>
           </div>

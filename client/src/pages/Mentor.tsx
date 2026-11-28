@@ -55,7 +55,7 @@ export default function Mentor() {
                 <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-2xl bg-gold-400/15 text-gold-300"><Sparkles className="h-7 w-7" /></div>
                 <div className="font-semibold text-white">Hi! I’m Coach Arrow.</div>
                 <p className="mx-auto mt-1 max-w-md text-sm text-ink-400">I answer from verified rule summaries and lessons and show my sources. For competition-critical rules, always confirm in the current official rulebook.</p>
-                <div className="mt-4 flex flex-wrap justify-center gap-2">{STARTERS.map((s) => <button key={s} onClick={() => send(s)} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-ink-300 hover:border-gold-400/40 hover:text-white">{s}</button>)}</div>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">{STARTERS.map((s) => <button key={s} onClick={() => send(s)} className="min-h-[36px] rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-ink-300 hover:border-gold-400/40 hover:text-white">{s}</button>)}</div>
               </div>
             )}
             {msgs.map((m, i) => (

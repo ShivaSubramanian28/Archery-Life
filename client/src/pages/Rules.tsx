@@ -64,13 +64,13 @@ export default function Rules({ india = false }: { india?: boolean }) {
               {r.details && <p className="mt-2 text-sm text-ink-400">{r.details}</p>}
               <div className="mt-3 border-t border-white/5 pt-2 text-xs text-ink-500">
                 <div><span className="text-ink-400">Reference:</span> {r.organisation} — {r.clauseRef}</div>
-                <div className="mt-0.5 flex items-center justify-between gap-2"><span>Reviewed {r.lastReviewed}</span><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-gold-300 hover:underline">Official source <ExternalLink className="h-3 w-3" /></a></div>
+                <div className="mt-0.5 flex items-center justify-between gap-2"><span>Reviewed {r.lastReviewed}</span><a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" className="tap-link text-gold-300 hover:underline">Official source <ExternalLink className="h-3 w-3" /></a></div>
               </div>
             </Card>
           ))}
         </div>
       )}
-      <p className="mt-4 text-center text-xs text-ink-500">Want to test yourself? <Link to="/quiz?mode=mock" className="text-gold-300">Take the rules examination</Link>.</p>
+      <p className="mt-4 text-center text-xs text-ink-500">Want to test yourself? <Link to="/quiz?mode=mock" className="tap-link text-gold-300">Take the rules examination</Link>.</p>
     </div>
   );
 }

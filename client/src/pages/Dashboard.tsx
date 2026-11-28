@@ -35,7 +35,7 @@ export function Dashboard() {
         {d.continueLearning && <Link to={`/learn/${d.continueLearning.slug}`} className="btn-gold">Continue learning <ArrowRight className="h-4 w-4" /></Link>}
       </motion.div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 [&>*]:min-w-0">
         {/* 2 · Streak */}
         <motion.div {...fade(1)}><Card className="h-full">
           <div className="flex items-center gap-4">
@@ -48,7 +48,7 @@ export function Dashboard() {
           </div>
           <div className="mt-4"><WeekStrip days={d.heatmap as DayCell[]} today={t.date} /></div>
           {s.repair && <div className="mt-3 rounded-lg border border-orange-400/30 bg-orange-400/10 p-2 text-xs text-orange-200">Streak broken — earn {s.repair.targetXp} XP today to repair it to {s.repair.restoresTo} days.</div>}
-          <Link to="/streak" className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-300">Streak calendar <ArrowRight className="h-3 w-3" /></Link>
+          <Link to="/streak" className="tap-link mt-2 text-xs font-semibold text-gold-300">Streak calendar <ArrowRight className="h-3 w-3" /></Link>
         </Card></motion.div>
 
         {/* 3 · Daily goal */}
@@ -84,10 +84,10 @@ export function Dashboard() {
         </Card></motion.div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 [&>*]:min-w-0">
         {/* 5 · Continue learning */}
         <motion.div {...fade(4)} className="md:col-span-2"><Card className="h-full">
-          <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold text-white">Continue learning</h2><Link to="/learn" className="text-xs font-semibold text-gold-300">Roadmap →</Link></div>
+          <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold text-white">Continue learning</h2><Link to="/learn" className="tap-link text-xs font-semibold text-gold-300">Roadmap →</Link></div>
           {d.continueLearning ? (
             <Link to={`/learn/${d.continueLearning.slug}`} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-gradient-to-r from-navy-700/60 to-transparent p-4 hover:border-gold-400/40">
               <div className="grid h-12 w-12 place-items-center rounded-xl bg-gold-400/15 text-gold-300"><BookOpen className="h-6 w-6" /></div>
@@ -127,10 +127,10 @@ export function Dashboard() {
         <Heatmap days={d.heatmap} to={t.date} weeks={12} />
       </Card></motion.div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3 [&>*]:min-w-0">
         {/* 9 · Achievements */}
         <motion.div {...fade(7)}><Card className="h-full">
-          <div className="mb-3 flex items-center justify-between"><h2 className="flex items-center gap-2 font-semibold text-white"><Trophy className="h-4 w-4 text-gold-400" />Recent achievements</h2><Link to="/achievements" className="text-xs font-semibold text-gold-300">All →</Link></div>
+          <div className="mb-3 flex items-center justify-between"><h2 className="flex items-center gap-2 font-semibold text-white"><Trophy className="h-4 w-4 text-gold-400" />Recent achievements</h2><Link to="/achievements" className="tap-link text-xs font-semibold text-gold-300">All →</Link></div>
           {d.recentAchievements.length === 0 ? <p className="text-sm text-ink-400">Complete your first lesson to earn <strong className="text-white">First Arrow</strong>.</p> : (
             <div className="grid grid-cols-2 gap-3">
               {d.recentAchievements.map((a: any) => <div key={a.code} className="flex flex-col items-center text-center"><BadgeIcon icon={a.icon} tier={a.tier} size={54} unlocked /><div className="mt-1 text-xs font-semibold text-white">{a.title}</div><div className="text-[10px] text-ink-500">{relTime(a.unlockedAt)}</div></div>)}
@@ -140,7 +140,7 @@ export function Dashboard() {
 
         {/* 10 · Quiz performance */}
         <motion.div {...fade(8)}><Card className="h-full">
-          <div className="mb-1 flex items-center justify-between"><h2 className="font-semibold text-white">Quiz performance</h2><Link to="/quiz" className="text-xs font-semibold text-gold-300">Quizzes →</Link></div>
+          <div className="mb-1 flex items-center justify-between"><h2 className="font-semibold text-white">Quiz performance</h2><Link to="/quiz" className="tap-link text-xs font-semibold text-gold-300">Quizzes →</Link></div>
           <div className="text-xs text-ink-400">Overall accuracy: <span className="font-semibold text-white">{d.quizAccuracy ?? '—'}{d.quizAccuracy !== null && '%'}</span></div>
           {d.quizPerformance.length > 1 ? (
             <div className="mt-2 h-32"><ResponsiveContainer width="100%" height="100%"><AreaChart data={d.quizPerformance.map((q: any, i: number) => ({ i: i + 1, score: q.scorePct }))}>
@@ -167,13 +167,13 @@ export function Dashboard() {
 
       {/* 12 · Latest updates */}
       <motion.div {...fade(10)}><Card>
-        <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold text-white">Latest archery updates</h2><Link to="/updates" className="text-xs font-semibold text-gold-300">All updates →</Link></div>
+        <div className="mb-3 flex items-center justify-between"><h2 className="font-semibold text-white">Latest archery updates</h2><Link to="/updates" className="tap-link text-xs font-semibold text-gold-300">All updates →</Link></div>
         {d.updates.length === 0 ? <p className="text-sm text-ink-400">No synchronised updates yet. The server checks official sources daily.</p> : (
           <ul className="divide-y divide-white/5">
             {d.updates.map((u: any, i: number) => (
               <li key={i} className="flex items-center gap-3 py-2.5">
-                <div className="min-w-0 flex-1"><a href={u.url} target="_blank" rel="noopener noreferrer" className="line-clamp-1 text-sm font-medium text-white hover:text-gold-300">{u.title}</a><div className="text-[11px] text-ink-500">World Archery · fetched {relTime(u.detectedAt)}</div></div>
-                <DataBadge type={u.dataType} /><ExternalLink className="h-3.5 w-3.5 shrink-0 text-ink-500" />
+                <div className="min-w-0 flex-1"><a href={u.url} target="_blank" rel="noopener noreferrer" className="line-clamp-1 block py-1.5 text-sm font-medium text-white hover:text-gold-300">{u.title}</a><div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-ink-500"><DataBadge type={u.dataType} /><span>World Archery · fetched {relTime(u.detectedAt)}</span></div></div>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-ink-500" />
               </li>
             ))}
           </ul>

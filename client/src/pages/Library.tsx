@@ -49,7 +49,7 @@ export default function Library() {
             <h2 className="mb-1 font-semibold text-white">Interactive recurve explorer</h2>
             <p className="mb-3 text-xs text-ink-400">Tap a part of the bow or a label below.</p>
             <div className="grid place-items-center rounded-xl bg-navy-900 p-2"><RecurveDiagram highlight={part} onPick={setPart} labels /></div>
-            <div className="mt-3 flex flex-wrap gap-1.5">{RECURVE_PARTS.map((p) => <button key={p.id} onClick={() => setPart(p.id)} className={cx('chip normal-case', part === p.id ? 'bg-gold-400 text-navy-950' : 'bg-white/10 text-ink-300')}>{p.label}</button>)}</div>
+            <div className="mt-3 flex flex-wrap gap-1.5">{RECURVE_PARTS.map((p) => <button key={p.id} onClick={() => setPart(p.id)} className={cx('chip-btn', part === p.id ? 'bg-gold-400 text-navy-950' : 'bg-white/10 text-ink-300')}>{p.label}</button>)}</div>
             <p className="mt-3 text-sm text-ink-300">{PART_INFO[part]}</p>
           </Card>
           <div className="grid gap-4">

@@ -49,7 +49,7 @@ export default function LessonPage() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to="/learn" className="mb-3 inline-flex items-center gap-1 text-sm text-ink-400 hover:text-white"><ArrowLeft className="h-4 w-4" /> Roadmap</Link>
+      <Link to="/learn" className="tap-link mb-2 text-sm text-ink-400 hover:text-white"><ArrowLeft className="h-4 w-4" /> Roadmap</Link>
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
         <div className="mb-1 flex flex-wrap items-center gap-2 text-xs text-ink-400">
           <span className="chip bg-white/10 text-ink-300">{lesson.moduleSlug}</span>

@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  Award, Bell, BookOpen, Bot, CalendarDays, ClipboardList, Crosshair, Flame as FlameIcon, Gauge, Grid2x2, HardHat, Landmark, LibraryBig,
+  Award, Bell, BookOpen, BookOpenCheck, Bot, CalendarDays, ClipboardList, Crosshair, Flame as FlameIcon, Gauge, Grid2x2, HardHat, Landmark, LibraryBig,
   ListChecks, LogOut, Map, Newspaper, Scale, Settings, Swords, Target, Trophy, Wrench,
 } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -27,6 +27,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     title: 'Practise', items: [
       { to: '/challenges', label: 'Daily Challenges', icon: <Swords /> },
       { to: '/quiz', label: 'Quizzes & Exams', icon: <ListChecks /> },
+      { to: '/exam-guide', label: 'Exam Guide', icon: <BookOpenCheck /> },
       { to: '/simulator', label: 'Scoring Simulator', icon: <Target /> },
       { to: '/practice', label: 'Practice Tracker', icon: <ClipboardList /> },
     ],
@@ -117,8 +118,8 @@ export function Layout() {
   const loc = useLocation();
   useEffect(() => { setMore(false); window.scrollTo({ top: 0 }); }, [loc.pathname]);
   return (
-    <div className="min-h-screen lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/5 bg-navy-900/80 backdrop-blur lg:flex">
+    <div className="min-h-screen lg:pl-64 print:pl-0">
+      <aside className="print:hidden fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/5 bg-navy-900/80 backdrop-blur lg:flex">
         <div className="px-5 py-5"><Logo /></div>
         <nav className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-3 pb-6">
           {GROUPS.map((g) => (
@@ -134,7 +135,7 @@ export function Layout() {
         </div>
       </aside>
 
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/5 bg-navy-950/80 px-4 py-2.5 backdrop-blur lg:justify-end lg:px-8">
+      <header className="print:hidden sticky top-0 z-20 flex items-center justify-between border-b border-white/5 bg-navy-950/80 px-4 py-2.5 backdrop-blur lg:justify-end lg:px-8">
         <div className="lg:hidden"><Logo /></div>
         <div className="flex items-center gap-1">
           <Link to="/mentor" className="hidden items-center gap-1.5 rounded-full border border-gold-400/30 px-3 py-1.5 text-xs font-semibold text-gold-300 hover:bg-gold-400/10 sm:flex"><Bot className="h-4 w-4" /> Ask the mentor</Link>
@@ -144,7 +145,7 @@ export function Layout() {
 
       <main className="mx-auto max-w-6xl px-4 pb-28 pt-5 sm:px-6 lg:px-8 lg:pb-12"><Outlet /></main>
 
-      <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-navy-900/95 backdrop-blur lg:hidden">
+      <nav className="print:hidden safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-white/10 bg-navy-900/95 backdrop-blur lg:hidden">
         <div className="grid grid-cols-5">
           {MOBILE.map((i) => (
             <NavLink key={i.to} to={i.to} end={i.to === '/'} className={({ isActive }) => cx('flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold [&>svg]:h-5 [&>svg]:w-5', isActive ? 'text-gold-300' : 'text-ink-400')}>{i.icon}{i.label}</NavLink>

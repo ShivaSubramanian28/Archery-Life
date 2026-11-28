@@ -61,9 +61,9 @@ export default function Streak() {
       <div className="mb-4 grid gap-4 lg:grid-cols-2">
         <Card>
           <div className="mb-3 flex items-center justify-between">
-            <button className="rounded-lg p-1.5 hover:bg-white/10" onClick={() => setMonthOffset(monthOffset - 1)} aria-label="Previous month"><ChevronLeft className="h-4 w-4" /></button>
+            <button className="rounded-lg p-2.5 hover:bg-white/10" onClick={() => setMonthOffset(monthOffset - 1)} aria-label="Previous month"><ChevronLeft className="h-4 w-4" /></button>
             <div className="text-center"><div className="font-semibold text-white">{monthLabel}</div><div className="text-xs text-ink-400">{monthGoalDays} goal days</div></div>
-            <button className="rounded-lg p-1.5 hover:bg-white/10 disabled:opacity-30" disabled={monthOffset >= 0} onClick={() => setMonthOffset(monthOffset + 1)} aria-label="Next month"><ChevronRight className="h-4 w-4" /></button>
+            <button className="rounded-lg p-2.5 hover:bg-white/10 disabled:opacity-30" disabled={monthOffset >= 0} onClick={() => setMonthOffset(monthOffset + 1)} aria-label="Next month"><ChevronRight className="h-4 w-4" /></button>
           </div>
           <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-ink-500">{['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <div key={i}>{d}</div>)}</div>
           <div className="mt-1 grid grid-cols-7 gap-1">

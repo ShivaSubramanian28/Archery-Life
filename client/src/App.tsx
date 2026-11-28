@@ -10,6 +10,7 @@ const Roadmap = lazy(() => import('./pages/Roadmap'));
 const LessonPage = lazy(() => import('./pages/Lesson'));
 const Library = lazy(() => import('./pages/Library'));
 const QuizHub = lazy(() => import('./pages/Quiz'));
+const ExamGuide = lazy(() => import('./pages/ExamGuide'));
 const Challenges = lazy(() => import('./pages/Challenges'));
 const Simulator = lazy(() => import('./pages/Simulator'));
 const Practice = lazy(() => import('./pages/Practice'));
@@ -44,6 +45,7 @@ export function App() {
           <Route path="library" element={<Library />} />
           <Route path="library/:category" element={<Library />} />
           <Route path="quiz" element={<QuizHub />} />
+          <Route path="exam-guide" element={<ExamGuide />} />
           <Route path="challenges" element={<Challenges />} />
           <Route path="simulator" element={<Simulator />} />
           <Route path="practice" element={<Practice />} />

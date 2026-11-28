@@ -86,7 +86,7 @@ export default function Profile() {
             <div>
               <label className="label">Timezone (your streak day resets at local midnight)</label>
               <select className="input" value={s.timezone} onChange={(e) => setS({ ...s, timezone: e.target.value })}>{zones.map((z) => <option key={z}>{z}</option>)}</select>
-              {s.timezone !== browserTimezone() && <button type="button" className="mt-1 text-xs text-gold-300" onClick={() => setS({ ...s, timezone: browserTimezone() })}>Use this device’s timezone ({browserTimezone()})</button>}
+              {s.timezone !== browserTimezone() && <button type="button" className="tap-link mt-1 text-xs text-gold-300" onClick={() => setS({ ...s, timezone: browserTimezone() })}>Use this device’s timezone ({browserTimezone()})</button>}
             </div>
             <div>
               <label className="label">Daily XP goal</label>

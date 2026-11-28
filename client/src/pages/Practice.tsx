@@ -116,8 +116,8 @@ export default function Practice() {
                   <td className="py-2 text-ink-300">{new Date(x.date).toLocaleDateString()}</td><td className="capitalize text-ink-300">{x.bowType}</td><td className="text-ink-400">{DISCIPLINES.find(([v]) => v === x.discipline)?.[1]}</td>
                   <td>{x.distanceM} m</td><td>{x.arrows}</td><td className="font-semibold text-white">{x.totalScore}</td><td className="text-gold-300">{x.averageScore}</td><td className="text-ink-400">{x.durationMin ?? '—'}</td>
                   <td className="whitespace-nowrap text-right">
-                    <button className="rounded p-1.5 text-ink-400 hover:bg-white/10" aria-label="Edit" onClick={() => { setEditId(x._id); setForm({ date: x.date.slice(0, 10), discipline: x.discipline, bowType: x.bowType, distanceM: x.distanceM, targetFace: x.targetFace ?? '', arrows: x.arrows, totalScore: x.totalScore, maxPerArrow: x.maxPerArrow ?? 10, durationMin: x.durationMin ?? 0, notes: x.notes ?? '' }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><Pencil className="h-3.5 w-3.5" /></button>
-                    <button className="rounded p-1.5 text-ink-400 hover:bg-red-500/20 hover:text-red-300" aria-label="Delete" onClick={() => remove(x._id)}><Trash2 className="h-3.5 w-3.5" /></button>
+                    <button className="rounded-lg p-2.5 text-ink-400 hover:bg-white/10" aria-label="Edit" onClick={() => { setEditId(x._id); setForm({ date: x.date.slice(0, 10), discipline: x.discipline, bowType: x.bowType, distanceM: x.distanceM, targetFace: x.targetFace ?? '', arrows: x.arrows, totalScore: x.totalScore, maxPerArrow: x.maxPerArrow ?? 10, durationMin: x.durationMin ?? 0, notes: x.notes ?? '' }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}><Pencil className="h-3.5 w-3.5" /></button>
+                    <button className="rounded-lg p-2.5 text-ink-400 hover:bg-red-500/20 hover:text-red-300" aria-label="Delete" onClick={() => remove(x._id)}><Trash2 className="h-3.5 w-3.5" /></button>
                   </td>
                 </tr>
               ))}
