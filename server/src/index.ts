@@ -6,10 +6,12 @@ import { startScheduler } from './jobs/scheduler.js';
 import { initPush } from './services/push.js';
 import { runAllSyncs } from './services/sync.js';
 import { SyncStatus } from './models/index.js';
+import { seedAccountsFromEnv } from './services/accounts.js';
 
 async function main() {
   await connectDb();
   await seedAll(); // idempotent upsert of educational content
+  await seedAccountsFromEnv();
   initPush();
   const app = createApp();
   const server = app.listen(config.port, () => console.log(`[api] ArcheryVerse API listening on http://localhost:${config.port}`));

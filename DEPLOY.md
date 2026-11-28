@@ -80,39 +80,44 @@ ngrok gives your computer a secure public **https://** address, so your phone wo
 
 ---
 
-## D. Cloud hosting — always on (Render + MongoDB Atlas)
+## D. Cloud hosting — always on, free (Render + MongoDB Atlas)
 
-### 1. Free database — MongoDB Atlas
-1. Sign up at **https://www.mongodb.com/atlas** → create a **free (M0) cluster**.
-2. **Database Access** → add a database user with a strong password.
-3. **Network Access** → *Allow access from anywhere* (`0.0.0.0/0`) so the host can connect.
-4. **Connect → Drivers** → copy the connection string, e.g.
-   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/archeryverse`
+Both services have free plans that **don't ask for a payment card**. Choose only the options marked *Free*. The app's AI mentor runs in free offline mode here, so there are no AI charges either.
 
-### 2. Put the code on GitHub
-Create a **private** repository and upload this folder (GitHub Desktop is the easiest way).
+### 1. Free database — MongoDB Atlas (about 5 minutes)
+1. Sign up at **https://www.mongodb.com/cloud/atlas/register** (Google sign-in works).
+2. **Create a cluster** → choose **M0 / Free** → any region near you (e.g. Mumbai) → *Create*.
+3. When asked, create a **database user**: pick a username and click *Autogenerate password* → **copy the password**.
+4. **Network Access** → *Add IP Address* → **Allow access from anywhere** (`0.0.0.0/0`) → Confirm. (Render's free plan has no fixed address.)
+5. **Connect → Drivers** → copy the connection string. Put your password in it and add `archeryverse` before the `?`:
+   `mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/archeryverse?retryWrites=true&w=majority`
 
-### 3. Web service — Render
-1. Sign up at **https://render.com** → **New → Web Service** → connect your repository.
-2. Settings:
-   - **Runtime:** Node
-   - **Build command:** `npm ci --include=dev && npm run build --workspace client`
-   - **Start command:** `npm start`
-3. **Environment variables:**
+### 2. Code on GitHub
+Render deploys from a GitHub repository. Upload this folder to one (GitHub Desktop is the easiest way). The repository may be public: no passwords or keys are in the code.
+
+### 3. Free web service — Render (one-click Blueprint)
+1. Sign up at **https://render.com** with your GitHub account.
+2. **New → Blueprint** → select your repository. Render reads `render.yaml` and sets up a **Free** web service with the right build and start commands and a random login secret.
+3. Fill in the values it asks for:
 
    | Key | Value |
    |---|---|
-   | `NODE_ENV` | `production` |
-   | `MONGODB_URI` | your Atlas connection string |
-   | `JWT_SECRET` | a long random string (64+ characters — e.g. from a password generator) |
-   | `HTTPS_ONLY` | `true` |
-   | `CLIENT_ORIGIN` | your Render address, e.g. `https://archeryverse.onrender.com` |
-   | `MONGOMS_DISABLE_POSTINSTALL` | `1` |
-   | `ADMIN_EMAILS` | your email (optional — lets you trigger official-data sync) |
+   | `MONGODB_URI` | the Atlas connection string from step 1 |
+   | `SEED_ACCOUNTS` | accounts to create, e.g. `anju@example.com:FirstPass1:Anju,ravi@example.com:SecondPass2:Ravi` (`email:password:Name`, comma separated). Leave empty to let people sign up. |
+   | `LOGIN_ALLOWLIST` | optional, only these emails can log in, e.g. `anju@example.com,ravi@example.com` |
+   | `REGISTRATION_OPEN` | `false` hides "Create an account". Leave empty to allow sign-ups. |
 
-4. **Create Web Service**. After the build, open your `https://….onrender.com` address.
+4. **Apply**. The first build takes about 5 minutes. Then open the address Render shows, e.g. **`https://archeryverse.onrender.com`**. Log in with an email, or just the part before `@` (e.g. `anju`).
+5. Every `git push` to the repository redeploys automatically.
 
-**Free-tier note:** Render's free plan sleeps after ~15 minutes without visitors (first visit then takes ~30–60 s), and daily reminders don't run while it sleeps. A paid "Starter" instance stays awake. Other hosts that run Node apps (Railway, Fly.io, a VPS) work the same way: build command, start command, and the environment variables above.
+**Free-tier notes:**
+- The free service sleeps after about 15 minutes without visitors, and the next visit takes 30–60 s to wake it.
+- Daily reminders and the daily official-data sync only run while it's awake. Data is safe in Atlas.
+- Push-notification keys change on each redeploy unless you set `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`. Copy them from `server/.data/vapid.json` of a local run.
+- Never pick a paid instance type and you will never be charged.
+
+**Adding or changing accounts later:** add them to `SEED_ACCOUNTS` in Render → *Environment* and save. Render restarts the app, and missing accounts are created; existing accounts are never changed. To reset a password, run this on your computer:
+`MONGODB_URI="<your Atlas string>" npm run add-user -- anju@example.com NewPassword123 Anju`
 
 **Moving your existing progress to Atlas** (optional): with the app running locally, install the MongoDB Database Tools and run
 `mongodump --uri "mongodb://127.0.0.1:27027/archeryverse" --out backup` then
@@ -160,6 +165,9 @@ The app runs on port **4000** with MongoDB 7 in a separate container (data kept 
 | `MONGODB_URI` | Empty = built-in database saved in `server/.data`. Set it to use MongoDB Atlas or your own MongoDB. |
 | `JWT_SECRET` | Secret that signs logins. **Must be long and random** — `npm run setup` creates one for you. Changing it signs everyone out. |
 | `HTTPS_ONLY` | `true` only when served over https (cloud, ngrok-only). Leave `false` for Wi-Fi use via `http://`. |
+| `LOGIN_ALLOWLIST` | Only these emails can log in (comma separated). Empty = everyone. |
+| `REGISTRATION_OPEN` | `false` hides "Create an account"; create accounts with `npm run add-user -- <email> <password> [name]` or `SEED_ACCOUNTS`. |
+| `SEED_ACCOUNTS` | `email:password:Name,…` — accounts created at start-up if missing. |
 | `ADMIN_EMAILS` | Emails that become admins **when they register** (can trigger the official-data sync). |
 | `AI_PROVIDER` / `ANTHROPIC_API_KEY` / `AI_MODEL` | AI mentor. `local` = offline library answers (free). `anthropic` + an API key from **console.anthropic.com** = full AI answers (billed to that account). |
 | `TRUST_PROXY` | Number of proxies in front of the server: `1` (default; Render, ngrok) or `2` (Vercel forwarding to Render). |

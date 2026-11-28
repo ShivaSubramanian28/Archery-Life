@@ -10,6 +10,10 @@ export interface AuthedRequest extends Request {
   role: 'user' | 'admin';
 }
 
+export function loginAllowed(email: string) {
+  return config.loginAllowlist.length === 0 || config.loginAllowlist.includes(email.toLowerCase());
+}
+
 export function signToken(userId: string, tokenVersion: number) {
   return jwt.sign({ sub: userId, ver: tokenVersion }, config.jwtSecret, { expiresIn: config.jwtExpiresIn as jwt.SignOptions['expiresIn'], algorithm: 'HS256' });
 }
@@ -27,8 +31,9 @@ export async function requireAuth(req: Request, _res: Response, next: NextFuncti
       throw new HttpError(401, 'Invalid or expired session');
     }
     if (!payload.sub || !Types.ObjectId.isValid(payload.sub)) throw new HttpError(401, 'Invalid session');
-    const user = await User.findById(payload.sub, { tokenVersion: 1, role: 1 }).lean();
+    const user = await User.findById(payload.sub, { tokenVersion: 1, role: 1, email: 1 }).lean();
     if (!user || (user.tokenVersion ?? 0) !== payload.ver) throw new HttpError(401, 'Session revoked');
+    if (!loginAllowed(user.email)) throw new HttpError(401, 'This account is not enabled on this server');
     (req as AuthedRequest).userId = user._id;
     (req as AuthedRequest).role = user.role as 'user' | 'admin';
     void User.updateOne({ _id: user._id }, { $set: { lastActiveAt: new Date() } }).exec();

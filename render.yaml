@@ -1,0 +1,38 @@
+# Render Blueprint: free web service. Render → New → Blueprint → pick this repository.
+# You will be asked for the values marked "sync: false" (they stay private in Render, never in git).
+services:
+  - type: web
+    name: archeryverse
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build --workspace client
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: "1"
+      - key: HTTPS_ONLY
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      # free, offline mentor (no paid AI calls)
+      - key: AI_PROVIDER
+        value: local
+      - key: DEFAULT_TIMEZONE
+        value: Asia/Kolkata
+      # MongoDB Atlas connection string (free M0 cluster)
+      - key: MONGODB_URI
+        sync: false
+      # optional: email:password:Name, comma separated (created at start-up if missing)
+      - key: SEED_ACCOUNTS
+        sync: false
+      # optional: only these emails can log in, comma separated
+      - key: LOGIN_ALLOWLIST
+        sync: false
+      # optional: "false" hides "Create an account"
+      - key: REGISTRATION_OPEN
+        sync: false

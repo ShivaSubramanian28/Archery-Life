@@ -6,7 +6,7 @@ import { config } from '../config.js';
 import { User } from '../models/index.js';
 import { ah, conflict, HttpError } from '../lib/errors.js';
 import { isValidTimezone } from '../lib/dates.js';
-import { requireAuth, signToken, type AuthedRequest } from '../lib/auth.js';
+import { loginAllowed, requireAuth, signToken, type AuthedRequest } from '../lib/auth.js';
 import { ensureStats } from '../services/progress.js';
 import { notify } from '../services/notifications.js';
 
@@ -27,7 +27,12 @@ const publicUser = (u: { _id: unknown; email: string; displayName: string; role?
   id: String(u._id), email: u.email, displayName: u.displayName, role: u.role, timezone: u.timezone, settings: u.settings, createdAt: u.createdAt,
 });
 
+r.get('/config', (_req, res) => {
+  res.json({ registrationOpen: config.registrationOpen });
+});
+
 r.post('/register', limiter, ah(async (req, res) => {
+  if (!config.registrationOpen) throw new HttpError(403, 'New sign-ups are closed on this server. Ask the owner for an account.');
   const body = registerSchema.parse(req.body);
   const email = body.email.toLowerCase();
   if (await User.exists({ email })) throw conflict('An account with this email already exists');
@@ -44,11 +49,18 @@ r.post('/register', limiter, ah(async (req, res) => {
 }));
 
 r.post('/login', limiter, ah(async (req, res) => {
-  const { email, password: pw } = z.object({ email: z.string().email(), password: z.string().min(1).max(128) }).parse(req.body);
-  const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash');
+  const { email, password: pw } = z.object({ email: z.string().trim().min(1).max(254), password: z.string().min(1).max(128) }).parse(req.body);
+  const id = email.toLowerCase();
+  let user = await User.findOne({ email: id }).select('+passwordHash');
+  if (!user && !id.includes('@')) {
+    // username login: the part of the email before "@", when it is unique
+    const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const matches = await User.find({ email: new RegExp(`^${escaped}@`) }).select('+passwordHash').limit(2);
+    if (matches.length === 1) user = matches[0];
+  }
   // constant-ish time: always run a bcrypt compare
   const ok = await bcrypt.compare(pw, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !ok) throw new HttpError(401, 'Incorrect email or password');
+  if (!user || !ok || !loginAllowed(user.email)) throw new HttpError(401, 'Incorrect email or password');
   res.json({ token: signToken(String(user._id), user.tokenVersion ?? 0), user: publicUser(user.toObject()) });
 }));
 

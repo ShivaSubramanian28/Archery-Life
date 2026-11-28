@@ -13,6 +13,9 @@ if (isProd && (!env.JWT_SECRET || env.JWT_SECRET.startsWith('change-me'))) {
   throw new Error('JWT_SECRET must be set to a strong secret in production');
 }
 
+/** tests ignore local access restrictions in server/.env */
+const isTestEnv = env.NODE_ENV === 'test' || !!env.VITEST;
+
 export const config = {
   isProd,
   isTest: env.NODE_ENV === 'test' || !!env.VITEST,
@@ -24,6 +27,12 @@ export const config = {
   jwtExpiresIn: env.JWT_EXPIRES_IN || '7d',
   /** Number of reverse proxies in front of the app (1 = Render/ngrok; 2 = Vercel rewrite → Render). */
   trustProxy: env.TRUST_PROXY ? Math.max(0, Number(env.TRUST_PROXY) || 0) : 1,
+  /** false = no self sign-up; accounts are created with `npm run add-user`. */
+  registrationOpen: isTestEnv || env.REGISTRATION_OPEN !== 'false',
+  /** If set, only these emails can log in (comma separated). Empty = everyone. */
+  loginAllowlist: (isTestEnv ? '' : env.LOGIN_ALLOWLIST || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
+  /** timezone for accounts created by the owner (streak day boundary; users can change it) */
+  defaultTimezone: env.DEFAULT_TIMEZONE || 'Asia/Kolkata',
   clientOrigin: (env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim()),
   ai: {
     provider: (env.AI_PROVIDER || 'local') as 'anthropic' | 'local',

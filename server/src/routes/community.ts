@@ -1,3 +1,4 @@
+import { config } from '../config.js';
 import { Router } from 'express';
 import { Achievement, Notification, User, UserAchievement, UserStats, XpTransaction } from '../models/index.js';
 import { ah } from '../lib/errors.js';
@@ -40,7 +41,7 @@ achievements.post('/seen', ah(async (req, res) => {
 /** Leaderboards include only users who opted in (settings.showOnLeaderboard). */
 leaderboard.get('/', ah(async (req, res) => {
   const scope = req.query.scope === 'all' ? 'all' : req.query.scope === 'streak' ? 'streak' : 'week';
-  const visible = await User.find({ 'settings.showOnLeaderboard': { $ne: false } }, { _id: 1, displayName: 1 }).lean();
+  const visible = await User.find({ 'settings.showOnLeaderboard': { $ne: false }, ...(config.loginAllowlist.length ? { email: { $in: config.loginAllowlist } } : {}) }, { _id: 1, displayName: 1 }).lean();
   const names = new Map(visible.map((u) => [String(u._id), u.displayName]));
   const ids = visible.map((u) => u._id);
   let rows: { userId: string; value: number }[];

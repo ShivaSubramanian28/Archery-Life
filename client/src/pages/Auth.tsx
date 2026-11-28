@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Flame, Target, Trophy, BookOpen } from 'lucide-react';
 import { browserTimezone, useAuth } from '../lib/auth';
 import { ErrorBox } from '../components/ui';
+import { api } from '../lib/api';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const { login, register } = useAuth();
@@ -14,6 +15,10 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const [name, setName] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [registrationOpen, setRegistrationOpen] = useState(true);
+  useEffect(() => {
+    api<{ registrationOpen: boolean }>('/auth/config').then((c) => setRegistrationOpen(c.registrationOpen)).catch(() => {});
+  }, []);
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -29,6 +34,8 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       setBusy(false);
     }
   };
+
+  if (mode === 'register' && !registrationOpen) return <Navigate to="/login" replace />;
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
@@ -56,7 +63,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             {mode === 'register' && (
               <div><label className="label" htmlFor="name">Display name</label><input id="name" className="input" value={name} onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={40} autoComplete="nickname" placeholder="e.g. Arjun" /></div>
             )}
-            <div><label className="label" htmlFor="email">Email</label><input id="email" className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" /></div>
+            <div><label className="label" htmlFor="email">{mode === 'login' ? 'Email or username' : 'Email'}</label><input id="email" className="input" type={mode === 'login' ? 'text' : 'email'} value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete={mode === 'login' ? 'username' : 'email'} autoCapitalize="none" spellCheck={false} /></div>
             <div>
               <label className="label" htmlFor="pw">Password</label>
               <input id="pw" className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={mode === 'register' ? 8 : 1} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} />
@@ -67,7 +74,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
             <button className="btn-gold w-full py-3" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}</button>
           </div>
           <p className="mt-6 text-center text-sm text-ink-400">
-            {mode === 'login' ? <>New to ArcheryVerse? <Link to="/register" className="font-semibold text-gold-300">Create an account</Link></> : <>Already have an account? <Link to="/login" className="font-semibold text-gold-300">Log in</Link></>}
+            {mode === 'login' ? (registrationOpen ? <>New to ArcheryVerse? <Link to="/register" className="font-semibold text-gold-300">Create an account</Link></> : <>Accounts are created by the app owner.</>) : <>Already have an account? <Link to="/login" className="font-semibold text-gold-300">Log in</Link></>}
           </p>
         </motion.form>
       </div>

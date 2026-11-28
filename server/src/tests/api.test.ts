@@ -3,6 +3,7 @@ import request from 'supertest';
 import type { Express } from 'express';
 import { connectDb, disconnectDb } from '../db.js';
 import { createApp } from '../app.js';
+import { config } from '../config.js';
 import { seedAll } from '../seed/seed.js';
 import { DailyActivity, LessonProgress, QuizQuestion, StreakHistory, User, UserAchievement, UserStats, XpTransaction } from '../models/index.js';
 import { recordProgress, reconcileStreak, type Ctx } from '../services/progress.js';
@@ -381,5 +382,40 @@ describe('dashboard, leaderboard, notifications, rules, mentor', () => {
   it('lesson progress is user-scoped', async () => {
     const u = await User.findOne({ email: 'dash@x.io' });
     expect(await LessonProgress.countDocuments({ userId: u!._id, status: 'completed' })).toBe(1);
+  });
+});
+
+describe('private server mode', () => {
+  it('closes sign-up, allows username login and enforces the login allow-list', async () => {
+    const token = await register('robin@ar.com');
+    await register('other@ar.com');
+    config.registrationOpen = false;
+    config.loginAllowlist = ['robin@ar.com'];
+    try {
+      expect((await request(app).get('/api/auth/config')).body).toEqual({ registrationOpen: false });
+      expect((await request(app).post('/api/auth/register').send({ email: 'late@ar.com', password: 'arrow1234', displayName: 'Late' })).status).toBe(403);
+      expect((await request(app).post('/api/auth/login').send({ email: 'robin', password: 'arrow1234' })).status).toBe(200);
+      expect((await request(app).post('/api/auth/login').send({ email: 'ROBIN@ar.com', password: 'arrow1234' })).status).toBe(200);
+      expect((await request(app).post('/api/auth/login').send({ email: 'robin', password: 'wrong1234' })).status).toBe(401);
+      expect((await request(app).post('/api/auth/login').send({ email: 'other@ar.com', password: 'arrow1234' })).status).toBe(401);
+      expect((await request(app).post('/api/auth/login').send({ email: 'rob.n', password: 'arrow1234' })).status).toBe(401); // regex chars escaped
+      expect((await request(app).get('/api/auth/me').set(auth(token))).status).toBe(200);
+      config.loginAllowlist = ['someone@else.com'];
+      expect((await request(app).get('/api/auth/me').set(auth(token))).status).toBe(401); // existing sessions blocked too
+    } finally {
+      config.registrationOpen = true;
+      config.loginAllowlist = [];
+    }
+  });
+});
+
+describe('owner-created accounts', () => {
+  it('SEED_ACCOUNTS creates missing accounts once and never overwrites them', async () => {
+    const { seedAccountsFromEnv } = await import('../services/accounts.js');
+    await seedAccountsFromEnv('seeda@ar.com:12345678:Seed A, seedb@ar.com:pa:ss:Seed B, bad-entry');
+    expect((await request(app).post('/api/auth/login').send({ email: 'seeda', password: '12345678' })).status).toBe(200);
+    expect((await request(app).post('/api/auth/login').send({ email: 'seedb@ar.com', password: 'pa:ss' })).body.user.displayName).toBe('Seed B');
+    await seedAccountsFromEnv('seeda@ar.com:changed1:Other');
+    expect((await request(app).post('/api/auth/login').send({ email: 'seeda', password: '12345678' })).status).toBe(200);
   });
 });

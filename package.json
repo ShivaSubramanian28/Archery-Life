@@ -15,6 +15,7 @@
     "seed": "npm run seed --workspace server",
     "test": "npm run test --workspace server",
     "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
-    "setup": "node scripts/setup.mjs"
+    "setup": "node scripts/setup.mjs",
+    "add-user": "npm run add-user --workspace server --"
   }
 }
