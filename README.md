@@ -18,12 +18,12 @@ npm start                   # http://localhost:4000
 Open **http://localhost:4000**, create an account, and start "Introduction to Archery".
 
 - With `MONGODB_URI` empty, the server starts an **embedded MongoDB** that **persists to `server/.data/db`**. The first start downloads a mongod binary (~600 MB, once).
-- Learning content (27 lessons, 192 questions, rule summaries, glossary, achievements) is seeded automatically and idempotently on every start.
+- Learning content (37 lessons, 242 questions, rule summaries, glossary, achievements) is seeded automatically and idempotently on every start.
 - On first boot the server synchronises with official World Archery sources. After that it re-syncs daily at 03:15 UTC.
 
 **Development** (hot reload for API + UI): `npm run dev`, then open http://localhost:5173. Vite proxies `/api` to port 4000.
 
-**Tests**: `npm test` runs 53 unit and integration tests against a throwaway mongod.
+**Tests**: `npm test` runs 55 unit and integration tests against a throwaway mongod.
 
 **Make yourself admin** (lets you trigger "Sync now"): put your email in `ADMIN_EMAILS` in `server/.env` *before* registering.
 
@@ -34,8 +34,9 @@ Open **http://localhost:4000**, create an account, and start "Introduction to Ar
 | Area | Highlights |
 |---|---|
 | Dashboard | Welcome, animated streak flame, daily-goal ring, XP & level, continue learning, roadmap progress, daily challenge countdown, 12-week heatmap, recent badges, quiz trend, practice stats, latest official updates |
-| Learning roadmap | 4 modules (Beginner → Expert), 27 lessons with sections, SVG illustrations, key points, practical examples and a 5-question quiz. Lessons unlock in order. |
+| Learning roadmap | 5 modules (Beginner → Expert, plus Athlete Development: fitness, injury & first aid, nutrition, sports psychology, coaching, anti-doping & ethics, maintenance, field/3D/para, organisations), 37 lessons with sections, SVG illustrations, key points, practical examples and a 5-question quiz. Lessons unlock in order; Module 5 opens after Beginner. |
 | Knowledge library | All lessons by category, interactive recurve explorer, arrow and compound diagrams, safety signals and range layout, shot-cycle guide, 51-term glossary |
+| Exam Guide | One-page revision of the whole syllabus: shot-cycle techniques, numbers, scoring, matches, equipment, signals, officials, safety, India, history, fitness, first aid, psychology, coaching & anti-doping, maintenance, field/3D/para, organisations, 30 flashcards, exam strategy. Print / save as PDF. |
 | Quizzes | MCQ, true/false, image identification, match-the-following, scenario and rule interpretation. Topic, difficulty and timer options, instant server-checked feedback, wrong-answer review, weak-topic revision, 20-question timed mock exams, accuracy graphs |
 | Daily challenges | One per day (8 templates: equipment ID, 10 rule questions, score-sheet calculation, safety violations, terms, technique lesson, India, line-judge), 3 attempts, reset at local midnight |
 | Scoring simulator | Clickable SVG target with 5 WA faces; beginner, timed, competition and accuracy modes with aim sway and wind. Arrow-by-arrow sheet, end and running totals, history, personal-best comparison. **Labelled virtual practice.** |

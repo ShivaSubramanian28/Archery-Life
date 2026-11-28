@@ -47,6 +47,7 @@ export function formatCountdown(ms: number) {
 export const TOPIC_LABELS: Record<string, string> = {
   all: 'Mixed topics', rules: 'All rules', general: 'Foundations', history: 'History', equipment: 'Equipment', terminology: 'Terminology',
   safety: 'Safety', technique: 'Technique', scoring: 'Scoring', 'rules-international': 'International rules', 'rules-india': 'Archery in India', competition: 'Competition',
+  fitness: 'Fitness & sports science', psychology: 'Sports psychology', coaching: 'Coaching & ethics',
 };
 
 export function relTime(iso: string | Date) {

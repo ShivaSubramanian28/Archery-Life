@@ -82,6 +82,60 @@ const INDIA: [string, string][] = [
   ['Names to know', 'Deepika Kumari & Atanu Das (recurve), Jyothi Surekha Vennam & Abhishek Verma (compound), pioneer Limba Ram.'],
 ];
 
+const FITNESS: [string, string][] = [
+  ['Warm-up', 'General movement (3–5 min) → dynamic mobility (arm circles, band pull-aparts) → archery-specific (band draws, close-range arrows). Long static stretches after training.'],
+  ['Strength', 'Rotator cuff (shoulder stability), back (rows), core (planks). SPT = timed holds at full draw in sets.'],
+  ['Endurance & volume', 'Increase arrows gradually — about 10% per week. Plan rest days.'],
+  ['Balance & coordination', 'Single-leg stands, eyes-closed stance holds, aiming holds, steady breathing.'],
+  ['Nutrition', 'Balanced meals; familiar food 2–3 h before competing; small snacks between ends; never try anything new on competition day.'],
+  ['Hydration & caffeine', 'Sip water regularly (dehydration hurts focus). Caffeine can increase tremor — test it in training.'],
+  ['Sleep & recovery', '7–9 hours for most adults (more for teens); cool down and keep rest days.'],
+];
+const INJURY: [string, string][] = [
+  ['Common injuries', 'Shoulder strain/impingement, forearm string slap, finger blisters/numbness, elbow & wrist tendon pain, back/neck strain.'],
+  ['Main causes', 'Too heavy draw weight, too much volume too soon, poor technique, missing protective gear.'],
+  ['Prevention', 'Controllable draw weight, warm-up, gradual volume, rest days, arm guard + tab + chest guard, coach-corrected form. Never shoot through sharp pain.'],
+  ['PRICE', 'Protect · Rest · Ice (wrapped, short periods) · Compression · Elevation — for sprains and strains.'],
+  ['Arrow penetration', 'Do NOT remove the arrow. Keep it still, control bleeding, call emergency services, stop shooting.'],
+  ['Heat illness', 'Shade, cool down, sip fluids; get help if symptoms persist.'],
+];
+const PSYCH: [string, string][] = [
+  ['Concentration', 'One arrow at a time; internal focus on the feel of the shot, external focus on the aiming point; quickly bring attention back.'],
+  ['Mental preparation', 'Pre-shot routine, imagery (rehearse perfect shots), positive self-talk cue words, slow breathing.'],
+  ['Self-confidence', 'Built on evidence: preparation, training diary progress, successful simulation.'],
+  ['Goal setting', 'Outcome (result) · performance (personal standard) · process (controllable action). Make them SMART: Specific, Measurable, Achievable, Relevant, Time-bound.'],
+  ['Anxiety signs', 'Somatic: racing heart, shaky hands, sweaty palms. Cognitive: worry, doubt.'],
+  ['Managing stress', 'Box breathing (4-4-4-4), progressive muscle relaxation, reframing nerves as excitement, control the controllables, simulation training, reset routine after a bad arrow.'],
+  ['Optimal arousal', 'Moderate activation (inverted-U); archery usually needs a calm, controlled state.'],
+  ['Sportsmanship', 'Respect opponents and officials, accept judges’ decisions, congratulate others.'],
+];
+const COACHING: [string, string][] = [
+  ['Coach responsibilities', 'Safety; athlete welfare & safeguarding; technique; equipment fitting & tuning; training plans; competition support; ethics; own continuing education.'],
+  ['At competitions', 'Coaches work from the designated coaches’ area and follow the event rules on communication and devices.'],
+  ['Competition management', 'Organising committee (venue, schedule, entries, medical cover, results), Technical Delegate, DOS, judges, results team; field with correct distances & safety zones.'],
+  ['Anti-doping', 'WADA Code & annual Prohibited List; NADA India. Strict liability. Beta-blockers prohibited in archery in and out of competition. TUE for genuine medical need. Supplements carry contamination risk.'],
+  ['Ethics & fair play', 'Honest scoring, respect, proper appeals, no match-fixing or betting, safeguarding of young athletes.'],
+];
+const MAINT: [string, string][] = [
+  ['String', 'Wax strands (not the centre serving); check serving & nocking point; replace when frayed; twist to adjust brace height; keep a shot-in spare.'],
+  ['Bow & limbs', 'Always use a bow stringer; avoid heat & damp; tighten limb bolts, sight, clicker, button; inspect limbs for cracks or twist.'],
+  ['Arrows', 'Flex-check carbon; check nocks, points, vanes; spin-test; store in a tube or quiver.'],
+  ['Traditional bows', 'Longbow (long, simple, instinctive) · flatbow · horse bow (short, reflexed) · Indian bow (Indian round, traditionally bamboo). Protect wood from moisture; don’t overdraw.'],
+];
+const DISCIPLINES: [string, string][] = [
+  ['Target & indoor', 'Known distances on flat fields or halls — see sections 2–4.'],
+  ['Field', 'Course in natural terrain, patrols of archers, marked + unmarked distances, uphill/downhill shots.'],
+  ['3D', 'Life-size animal targets, unmarked distances, WA scoring zones 11 · 10 · 8 · 5 (miss 0). Divisions: compound, barebow, traditional, longbow — only compound may use a sight.'],
+  ['Para', 'Classes: Open (recurve 70 m / compound 50 m), W1 (impairment in ≥3 limbs, 50 m), VI (tactile sight + assistant). Approved assistive devices by classification. Paralympic sport.'],
+  ['Event types', 'Individual, team (3 athletes), mixed team (1 man + 1 woman).'],
+];
+const ORGS: [string, string][] = [
+  ['International', 'IOC (Olympics), IPC (Paralympics), World Archery (rules; Lausanne), continental associations (Europe, Asia, Americas, Africa, Oceania), WADA.'],
+  ['India', 'AAI (federation), state associations, IOA (National Olympic Committee), SAI (training centres, under the Ministry of Youth Affairs & Sports), NADA India, Khelo India.'],
+  ['Age classes', 'Under 18, Under 21, open, 50+.'],
+  ['Youth distances', 'Recurve: U21 & open 70 m, U18 & 50+ 60 m. Compound: 50 m. Local youth events may use shorter distances.'],
+];
+
 const HISTORY: [string, string][] = [['1900', 'Olympic debut (also 1904, 1908, 1920)'], ['1931', 'FITA founded in Lwów, Poland'], ['1972', 'Return to the Olympics (Munich)'], ['1988', 'Olympic team events (Seoul)'], ['2011', 'FITA renamed World Archery'], ['Tokyo 2020', 'Mixed team debut']];
 
 const FLASHCARDS: [string, string][] = [
@@ -91,6 +145,10 @@ const FLASHCARDS: [string, string][] = [
   ['Robin Hood arrow scores?', 'Same as the arrow it is in'], ['Penalty for an extra arrow?', 'Lose the highest-scoring arrow(s)'], ['Qualification tie-break?', 'Most 10s, then most Xs'],
   ['Compound max draw weight?', '60 lb'], ['Barebow ring?', '12.2 cm'], ['Recurve outdoor distance?', '70 m on 122 cm'],
   ['Can arrow-value decisions be appealed?', 'No — the judge’s decision is final'], ['Group high → move sight?', 'Up (follow the group)'], ['Inconsistent anchor causes?', 'Vertical spread'],
+  ['PRICE stands for?', 'Protect, Rest, Ice, Compression, Elevation'], ['Embedded arrow injury?', 'Don’t remove it — call emergency services'], ['SMART goals?', 'Specific, Measurable, Achievable, Relevant, Time-bound'],
+  ['Box breathing?', 'Inhale 4 · hold 4 · exhale 4 · hold 4'], ['Banned in archery at all times?', 'Beta-blockers'], ['Strict liability means?', 'You are responsible for anything in your sample'],
+  ['Need a prohibited medicine?', 'Apply for a TUE'], ['WA 3D scoring zones?', '11, 10, 8, 5'], ['Para class W1?', 'Impairment in at least three limbs'],
+  ['U18 recurve distance?', '60 m'], ['Safe way to string a recurve?', 'With a bow stringer'], ['Safe volume increase?', 'About 10% per week'],
 ];
 
 const EXAM_TIPS = [
@@ -100,6 +158,8 @@ const EXAM_TIPS = [
   'If a question names a magnifier or release aid, think compound; no sight at all, think barebow.',
   'Scenario questions on safety: the safest action is almost always to stop shooting and call it.',
   'Mock exam pass mark is 80% in 15 minutes — about 45 seconds per question.',
+  'Sports-science questions: the answer that protects the athlete (rest, gradual load, stop on pain, get medical help) is usually right.',
+  'Anti-doping: remember strict liability, beta-blockers (archery-specific) and TUEs — and that the Prohibited List changes every year.',
 ];
 
 /* ───────────────────────── UI ───────────────────────── */
@@ -154,7 +214,8 @@ function Flashcards() {
   );
 }
 
-const SECTIONS = ['technique', 'numbers', 'scoring', 'matches', 'equipment', 'signals', 'officials', 'safety', 'india', 'history', 'flashcards', 'strategy'] as const;
+const SECTIONS = ['technique', 'numbers', 'scoring', 'matches', 'equipment', 'signals', 'officials', 'safety', 'india', 'history',
+  'fitness', 'injury', 'psych', 'coaching', 'maint', 'disciplines', 'orgs', 'flashcards', 'strategy'] as const;
 
 export default function ExamGuide() {
   const [open, setOpen] = useState<Set<string>>(new Set(['technique']));
@@ -220,8 +281,15 @@ export default function ExamGuide() {
         <Section title="8 · Safety rules" {...p('safety')}><ul className="prose-av text-sm">{SAFETY.map((s) => <li key={s}>{s}</li>)}</ul></Section>
         <Section title="9 · Archery in India" {...p('india')}><Facts rows={INDIA} /></Section>
         <Section title="10 · History timeline" {...p('history')}><Facts rows={HISTORY} /></Section>
-        <Section title="11 · Quick-recall flashcards" {...p('flashcards')}><Flashcards /></Section>
-        <Section title="12 · Exam strategy" {...p('strategy')}><ul className="prose-av text-sm">{EXAM_TIPS.map((t) => <li key={t}>{t}</li>)}</ul></Section>
+        <Section title="11 · Fitness, nutrition & recovery" {...p('fitness')}><Facts rows={FITNESS} /></Section>
+        <Section title="12 · Injury prevention & first aid" {...p('injury')}><Facts rows={INJURY} /><p className="mt-2 text-xs text-ink-500">General information, not medical advice.</p></Section>
+        <Section title="13 · Sports psychology" {...p('psych')}><Facts rows={PSYCH} /></Section>
+        <Section title="14 · Coaching, anti-doping & ethics" {...p('coaching')}><Facts rows={COACHING} /><p className="mt-2 text-xs text-ink-500">The Prohibited List changes every year — check wada-ama.org and NADA India.</p></Section>
+        <Section title="15 · Equipment maintenance & traditional bows" {...p('maint')}><Facts rows={MAINT} /></Section>
+        <Section title="16 · Competition types: field, 3D & para" {...p('disciplines')}><Facts rows={DISCIPLINES} /></Section>
+        <Section title="17 · Organisations & age groups" {...p('orgs')}><Facts rows={ORGS} /></Section>
+        <Section title="18 · Quick-recall flashcards" {...p('flashcards')}><Flashcards /></Section>
+        <Section title="19 · Exam strategy" {...p('strategy')}><ul className="prose-av text-sm">{EXAM_TIPS.map((t) => <li key={t}>{t}</li>)}</ul></Section>
       </div>
 
       <Card className="mt-4 border-gold-400/30 print:hidden">

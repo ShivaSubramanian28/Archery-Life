@@ -52,7 +52,7 @@ learn.post('/lessons/:slug/start', ah(async (req, res) => {
 const startSchema = z.object({
   kind: z.enum(['lesson', 'practice', 'mock', 'weak']),
   lessonSlug: z.string().max(100).optional(),
-  topic: z.enum(['all', 'rules', 'general', 'history', 'equipment', 'terminology', 'safety', 'technique', 'scoring', 'rules-international', 'rules-india', 'competition']).optional(),
+  topic: z.enum(['all', 'rules', 'general', 'history', 'equipment', 'terminology', 'safety', 'technique', 'scoring', 'rules-international', 'rules-india', 'competition', 'fitness', 'psychology', 'coaching']).optional(),
   count: z.number().int().min(5).max(30).optional(),
   difficulty: z.number().int().min(1).max(3).optional(),
   timed: z.boolean().optional(),

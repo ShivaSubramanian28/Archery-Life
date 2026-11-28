@@ -12,6 +12,7 @@ export interface ChatTurn { role: 'user' | 'assistant'; content: string }
 const TOPIC_LABEL: Record<string, string> = {
   general: 'Archery foundations', history: 'History', equipment: 'Equipment', terminology: 'Terminology', safety: 'Safety',
   technique: 'Shooting technique', scoring: 'Scoring', 'rules-international': 'International rules', 'rules-india': 'Archery in India', competition: 'Competition',
+  fitness: 'Fitness & sports science', psychology: 'Sports psychology', coaching: 'Coaching, ethics & anti-doping',
 };
 
 /** Learning-performance analysis used by the mentor and the dashboard. Pure data, no AI. */

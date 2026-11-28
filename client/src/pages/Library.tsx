@@ -8,7 +8,8 @@ import { ArrowDiagram, CompoundDiagram, Illustration, RecurveDiagram, RECURVE_PA
 const CATS = [
   { value: 'all', label: 'All lessons' }, { value: 'general', label: 'Foundations' }, { value: 'equipment', label: 'Equipment' }, { value: 'safety', label: 'Safety' },
   { value: 'technique', label: 'Technique' }, { value: 'scoring', label: 'Scoring' }, { value: 'rules-international', label: 'International rules' },
-  { value: 'rules-india', label: 'India' }, { value: 'competition', label: 'Competition' }, { value: 'glossary', label: 'Glossary' },
+  { value: 'rules-india', label: 'India' }, { value: 'competition', label: 'Competition' }, { value: 'fitness', label: 'Fitness' }, { value: 'psychology', label: 'Psychology' },
+  { value: 'coaching', label: 'Coaching & ethics' }, { value: 'glossary', label: 'Glossary' },
 ] as const;
 
 const PART_INFO: Record<string, string> = {

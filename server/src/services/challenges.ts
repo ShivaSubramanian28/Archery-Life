@@ -46,6 +46,7 @@ export const TEMPLATES: Template[] = [
   { code: 'terms-5', title: 'Word of the Range', description: 'Learn and recall five archery terms.', difficulty: 'easy', kind: 'quiz', topics: ['terminology', 'general'], count: 5, passPct: 80 },
   { code: 'technique-lesson', title: 'Form Focus', description: 'Complete or revise one shooting-technique lesson today.', difficulty: 'medium', kind: 'lesson', lessonCategory: 'technique' },
   { code: 'india-rules', title: 'Indian Circuit', description: 'Answer five questions on archery in India.', difficulty: 'medium', kind: 'quiz', topics: ['rules-india'], count: 5, passPct: 80 },
+  { code: 'athlete-ready', title: 'Complete Athlete', description: 'Answer five questions on fitness, sports psychology and coaching ethics.', difficulty: 'medium', kind: 'quiz', topics: ['fitness', 'psychology', 'coaching'], count: 5, passPct: 80 },
   { code: 'scoring-quiz', title: 'Line Judge', description: 'Answer six scoring-rule questions, including line cutters.', difficulty: 'hard', kind: 'quiz', topics: ['scoring'], count: 6, passPct: 83 },
 ];
 

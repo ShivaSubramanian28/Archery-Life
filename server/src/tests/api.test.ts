@@ -46,7 +46,7 @@ afterAll(async () => { await disconnectDb(); });
 
 describe('seed content', () => {
   it('seeds every lesson with at least 5 valid questions', async () => {
-    expect(LESSONS.length).toBeGreaterThanOrEqual(27);
+    expect(LESSONS.length).toBeGreaterThanOrEqual(37);
     for (const l of LESSONS) expect(await QuizQuestion.countDocuments({ lessonSlug: l.slug })).toBeGreaterThanOrEqual(5);
   });
   it('is idempotent', async () => {
@@ -208,6 +208,16 @@ describe('learning, quiz & XP integrity', () => {
     expect((await UserStats.findOne({ userId: u!._id }))!.modulesCompleted).toBe(1);
     const road = await request(app).get('/api/learn/roadmap').set(auth(t));
     expect(road.body.modules[1].lessons[0].status).toBe('available');
+    const dev = road.body.modules.find((m: { slug: string }) => m.slug === 'development');
+    expect(dev.lessons[0].status).toBe('available'); // Module 5 opens after Beginner
+    expect(dev.lessons[1].status).toBe('locked');
+    expect(road.body.modules[2].lessons[0].status).toBe('locked'); // Advanced still needs Intermediate
+  });
+
+  it('keeps Module 5 locked before Beginner is complete', async () => {
+    const t = await register('dev-locked@x.io');
+    const res = await request(app).post('/api/quiz/start').set(auth(t)).send({ kind: 'lesson', lessonSlug: 'fitness-and-conditioning' });
+    expect(res.status).toBe(403);
   });
 });
 

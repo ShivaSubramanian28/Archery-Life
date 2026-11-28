@@ -7,6 +7,7 @@ import { gradeQuestion, publicQuestion } from '../services/quiz.js';
 import { buildScoringTask, seeded } from '../services/challenges.js';
 import { decodeEntities, filterCompetitionWindow, pageFingerprint, parseWaNews } from '../services/sync.js';
 import { tokenize } from '../services/retrieval.js';
+import { computeUnlocks } from '../services/learning.js';
 
 const run = (days: string[]) => days.reduce((s, d) => applyGoalMet(s, d).state, emptyStreak());
 
@@ -180,5 +181,23 @@ describe('official-source parsers', () => {
   });
   it('tokenizes for retrieval', () => {
     expect(tokenize('What are the Scoring rules for line cutters?')).toEqual(['scor', 'rule', 'line', 'cutter']);
+  });
+});
+
+describe('roadmap unlock rules', () => {
+  const modules = [
+    { slug: 'a', title: 'A', level: 'beginner', order: 1, requires: null },
+    { slug: 'b', title: 'B', level: 'intermediate', order: 2, requires: 'a' },
+    { slug: 'dev', title: 'Dev', level: 'development', order: 5, requires: 'a' },
+  ];
+  const lessons = [['a1', 'a'], ['a2', 'a'], ['b1', 'b'], ['b2', 'b'], ['d1', 'dev'], ['d2', 'dev']].map(([slug, moduleSlug], i) => ({ slug, moduleSlug, order: i, title: slug, category: 'general' }));
+  it('unlocks linearly inside a module and gates modules on their prerequisite', () => {
+    const none = computeUnlocks(modules, lessons, new Set());
+    expect([...none.entries()].filter(([, v]) => v).map(([k]) => k)).toEqual(['a1']);
+    const afterA = computeUnlocks(modules, lessons, new Set(['a1', 'a2']));
+    expect(afterA.get('b1')).toBe(true);
+    expect(afterA.get('d1')).toBe(true); // parallel track opens after the prerequisite
+    expect(afterA.get('b2')).toBe(false);
+    expect(afterA.get('d2')).toBe(false);
   });
 });

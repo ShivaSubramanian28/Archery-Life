@@ -5,7 +5,7 @@ import { useApi } from '../lib/hooks';
 import { Card, cx, ErrorBox, PageHeader, ProgressBar, Spinner } from '../components/ui';
 
 const LEVEL_STYLE: Record<string, string> = {
-  beginner: 'from-emerald-500/25', intermediate: 'from-sky-500/25', advanced: 'from-violet-500/25', expert: 'from-gold-500/30',
+  beginner: 'from-emerald-500/25', intermediate: 'from-sky-500/25', advanced: 'from-violet-500/25', expert: 'from-gold-500/30', development: 'from-rose-500/25',
 };
 
 export default function Roadmap() {
@@ -22,7 +22,7 @@ export default function Roadmap() {
             <div className={cx('bg-gradient-to-r to-transparent p-5', LEVEL_STYLE[m.level])}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-widest text-ink-300">Module {mi + 1} · {m.level}</div>
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-ink-300">Module {mi + 1} · {m.level === 'development' ? 'athlete development' : m.level}</div>
                   <h2 className="text-xl font-bold text-white">{m.title}</h2>
                   <p className="mt-1 max-w-2xl text-sm text-ink-300">{m.description}</p>
                 </div>

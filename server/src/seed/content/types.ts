@@ -2,11 +2,11 @@ import type { SeedQuestion } from '../seed.js';
 
 export interface SeedLesson {
   slug: string;
-  moduleSlug: 'beginner' | 'intermediate' | 'advanced' | 'expert';
+  moduleSlug: 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'development';
   order: number;
   title: string;
   summary: string;
-  category: 'general' | 'equipment' | 'safety' | 'technique' | 'scoring' | 'rules-international' | 'rules-india' | 'competition';
+  category: 'general' | 'equipment' | 'safety' | 'technique' | 'scoring' | 'rules-international' | 'rules-india' | 'competition' | 'fitness' | 'psychology' | 'coaching';
   /** topic used for this lesson's questions (defaults to category) */
   questionTopic?: string;
   minutes: number;

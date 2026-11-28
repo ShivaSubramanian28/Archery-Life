@@ -64,7 +64,7 @@ export default function LessonPage() {
       {!unlocked && (
         <div className="mt-4 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm text-ink-300">
           <Lock className="mt-0.5 h-4 w-4 text-ink-400" />
-          <div>This lesson is locked on your roadmap. You can read it in the library, but the quiz and XP unlock after you complete the previous lesson.</div>
+          <div>This lesson is locked on your roadmap. You can read it in the library, but the quiz and XP unlock after you complete {lesson.moduleSlug === 'development' && lesson.order === 1 ? 'the Beginner module' : 'the previous lesson'}.</div>
         </div>
       )}
 

@@ -5,7 +5,7 @@ import { applyProgress, grantXp, type Ctx, type ProgressResult } from './progres
 
 /** All lessons in roadmap order (module order, then lesson order). Cached briefly. */
 let cache: { at: number; modules: ModuleRow[]; lessons: LessonRow[] } | null = null;
-type ModuleRow = { slug: string; title: string; level: string; order: number; description?: string | null; icon?: string | null };
+type ModuleRow = { slug: string; title: string; level: string; order: number; description?: string | null; icon?: string | null; requires?: string | null };
 type LessonRow = { slug: string; moduleSlug: string; order: number; title: string; summary?: string | null; category: string; minutes?: number | null; illustration?: string | null };
 
 export async function roadmapOrder() {
@@ -19,28 +19,48 @@ export async function roadmapOrder() {
 }
 export const invalidateRoadmapCache = () => { cache = null; };
 
-/** Linear path: a lesson unlocks when the lesson before it (across modules) is completed. */
+/**
+ * Unlock rules (pure): inside a module lessons unlock one after another. The first lesson
+ * of a module unlocks when its prerequisite module (`requires`) is fully completed; a module
+ * with no prerequisite starts unlocked.
+ */
+export function computeUnlocks(modules: ModuleRow[], lessons: LessonRow[], completed: Set<string>) {
+  const unlocked = new Map<string, boolean>();
+  const moduleDone = (slug: string) => {
+    const ls = lessons.filter((l) => l.moduleSlug === slug);
+    return ls.length > 0 && ls.every((l) => completed.has(l.slug));
+  };
+  for (const m of modules) {
+    let prevDone = !m.requires || moduleDone(m.requires);
+    for (const l of lessons.filter((x) => x.moduleSlug === m.slug)) {
+      unlocked.set(l.slug, prevDone);
+      prevDone = completed.has(l.slug);
+    }
+  }
+  return unlocked;
+}
+
+async function completedSet(userId: Types.ObjectId) {
+  return new Set((await LessonProgress.find({ userId, status: 'completed' }, { lessonSlug: 1 }).lean()).map((p) => p.lessonSlug));
+}
+
 export async function isLessonUnlocked(userId: Types.ObjectId, slug: string) {
-  const { lessons } = await roadmapOrder();
-  const idx = lessons.findIndex((l) => l.slug === slug);
-  if (idx < 0) return false;
-  if (idx === 0) return true;
-  const prev = lessons[idx - 1];
-  return !!(await LessonProgress.exists({ userId, lessonSlug: prev.slug, status: 'completed' }));
+  const { modules, lessons } = await roadmapOrder();
+  if (!lessons.some((l) => l.slug === slug)) return false;
+  return computeUnlocks(modules, lessons, await completedSet(userId)).get(slug) === true;
 }
 
 export async function roadmapFor(userId: Types.ObjectId) {
   const { modules, lessons } = await roadmapOrder();
   const progress = await LessonProgress.find({ userId }).lean();
   const byLesson = new Map(progress.map((p) => [p.lessonSlug, p]));
-  let prevDone = true;
+  const unlocks = computeUnlocks(modules, lessons, new Set(progress.filter((p) => p.status === 'completed').map((p) => p.lessonSlug)));
   let nextUp: string | null = null;
   const lessonRows = lessons.map((l) => {
     const p = byLesson.get(l.slug);
     const completed = p?.status === 'completed';
-    const unlocked = prevDone;
+    const unlocked = unlocks.get(l.slug) === true;
     if (unlocked && !completed && !nextUp) nextUp = l.slug;
-    prevDone = completed;
     return {
       ...l,
       status: completed ? 'completed' : unlocked ? (p ? 'in_progress' : 'available') : 'locked',

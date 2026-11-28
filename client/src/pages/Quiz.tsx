@@ -7,7 +7,7 @@ import { TOPIC_LABELS, useApi } from '../lib/hooks';
 import { Card, cx, Empty, ErrorBox, PageHeader, Spinner, Tabs } from '../components/ui';
 import { QuizRunner, type StartedQuiz } from '../components/QuizRunner';
 
-const TOPICS = ['all', 'equipment', 'safety', 'technique', 'scoring', 'terminology', 'rules-international', 'rules-india', 'competition', 'history', 'general'];
+const TOPICS = ['all', 'equipment', 'safety', 'technique', 'scoring', 'terminology', 'rules-international', 'rules-india', 'competition', 'fitness', 'psychology', 'coaching', 'history', 'general'];
 const tip = { contentStyle: { background: '#0e1a33', border: '1px solid #26406f', borderRadius: 12 } };
 
 export default function QuizHub() {

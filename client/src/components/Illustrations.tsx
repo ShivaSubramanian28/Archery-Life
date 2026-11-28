@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Bandage, Snowflake, Brain, ClipboardList, Dumbbell, HeartPulse, Moon, ShieldCheck, Siren, Target as TargetIcon, Users, Wind, Wrench, Droplets, type LucideIcon } from 'lucide-react';
 import { FACES, zoneColour, type FaceId } from '../lib/scoring';
 
 /* ───────────────────────── Target face ───────────────────────── */
@@ -272,7 +273,27 @@ function Scale() {
   );
 }
 
+/** Simple icon panels for the Athlete Development lessons. */
+function Panel({ items, label }: { items: [LucideIcon, string, string][]; label: string }) {
+  return (
+    <div role="img" aria-label={label} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      {items.map(([Icon, title, sub]) => (
+        <div key={title} className="flex flex-col items-center rounded-xl bg-white/[0.04] p-3 text-center">
+          <Icon className="h-7 w-7 text-gold-400" />
+          <div className="mt-1.5 text-xs font-semibold text-white">{title}</div>
+          <div className="text-[10px] text-ink-400">{sub}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 const MAP: Record<string, () => ReactNode> = {
+  fitness: () => <Panel label="Fitness" items={[[HeartPulse, 'Warm-up', '10–15 min'], [Dumbbell, 'Strength', 'cuff · back · core'], [Droplets, 'Hydrate', 'sip often'], [Moon, 'Recover', '7–9 h sleep']]} />,
+  firstaid: () => <Panel label="First aid" items={[[Bandage, 'Clean & cover', 'cuts, blisters'], [Snowflake, 'PRICE', 'sprains & strains'], [Siren, 'Emergency', 'never pull an embedded arrow'], [ShieldCheck, 'Prevent', 'right draw weight']]} />,
+  mind: () => <Panel label="Mental skills" items={[[TargetIcon, 'Focus', 'one arrow at a time'], [Wind, 'Breathe', 'box breathing'], [Brain, 'Imagery', 'rehearse perfect shots'], [ClipboardList, 'Goals', 'SMART · process']]} />,
+  coach: () => <Panel label="Coaching" items={[[ShieldCheck, 'Safety', 'first priority'], [Users, 'Welfare', 'safeguarding'], [TargetIcon, 'Technique', 'form & routine'], [ClipboardList, 'Planning', 'training & competition']]} />,
+  maintenance: () => <Panel label="Equipment maintenance" items={[[Wrench, 'String', 'wax · serving · spare'], [ShieldCheck, 'Limbs', 'use a stringer'], [TargetIcon, 'Arrows', 'flex · nocks · vanes'], [Droplets, 'Storage', 'no heat or damp']]} />,
   stance: Stance, grip: Grip, hook: Hook, anchor: Anchor, aim: Aim, release: Release, range: Range, whistle: Whistle, timeline: Timeline,
   disciplines: Disciplines, bracket: Bracket, setSystem: SetSystem, groups: Groups, tuning: Tuning, podium: Podium, scale: Scale,
   target: () => <div className="grid place-items-center"><TargetDiagram /></div>,

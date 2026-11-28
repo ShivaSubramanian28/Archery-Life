@@ -58,6 +58,7 @@ rules.post('/sync/run', requireAdmin, ah(async (_req, res) => { res.json(await r
 const mentorLimiter = rateLimit({ windowMs: 60 * 60_000, limit: config.isTest ? 1000 : 60, keyGenerator: (req) => String((req as AuthedRequest).userId), standardHeaders: 'draft-7', legacyHeaders: false });
 
 const TOPIC_WORDS: [RegExp, string][] = [
+  [/fitness|warm.?up|injur|nutrition|first aid|strength/, 'fitness'], [/anxiety|nerv|mental|focus|confiden|psycholog|goal/, 'psychology'], [/coach|doping|ethic|fair play|wada|nada/, 'coaching'],
   [/safety|whistle|range/, 'safety'], [/equip|bow|arrow|sight|riser|limb|stabili|clicker/, 'equipment'], [/score|scoring|line cutter|x ring|set point/, 'scoring'],
   [/india|aai|khelo|national/, 'rules-india'], [/rule|regulation|judge|appeal|olympic|competition|match/, 'rules-international'],
   [/stance|grip|anchor|release|draw|aim|follow|form|technique/, 'technique'], [/term|word|vocab|glossary/, 'terminology'], [/history|origin/, 'history'],

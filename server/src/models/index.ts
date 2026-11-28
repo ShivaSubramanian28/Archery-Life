@@ -45,7 +45,9 @@ export type UserDoc = InferSchemaType<typeof userSchema> & { _id: Types.ObjectId
 const learningModuleSchema = new Schema({
   slug: { type: String, required: true, unique: true },
   title: { type: String, required: true },
-  level: { type: String, enum: ['beginner', 'intermediate', 'advanced', 'expert'], required: true },
+  level: { type: String, enum: ['beginner', 'intermediate', 'advanced', 'expert', 'development'], required: true },
+  /** prerequisite module slug; null = starts unlocked */
+  requires: { type: String, default: null },
   order: { type: Number, required: true },
   description: String,
   icon: String,
@@ -61,7 +63,7 @@ const lessonSchema = new Schema({
   summary: String,
   category: {
     type: String,
-    enum: ['general', 'equipment', 'safety', 'technique', 'scoring', 'rules-international', 'rules-india', 'competition'],
+    enum: ['general', 'equipment', 'safety', 'technique', 'scoring', 'rules-international', 'rules-india', 'competition', 'fitness', 'psychology', 'coaching'],
     required: true,
   },
   minutes: Number,
