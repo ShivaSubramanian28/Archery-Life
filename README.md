@@ -4,14 +4,14 @@ A daily, gamified archery academy: a structured roadmap from beginner to competi
 
 ---
 
+> **New here? See [DEPLOY.md](DEPLOY.md)** for step-by-step run & deploy instructions (double-click start on Windows, phone access, ngrok, cloud hosting, Docker).
+
 ## Quick start (local, no database install needed)
 
 Requirements: **Node.js 20+**.
 
 ```bash
-npm install                 # installs server + client workspaces
-cp server/.env.example server/.env   # already done on first setup; edit as needed
-npm run build               # builds the PWA into client/dist
+npm run setup               # installs, creates server/.env with a random JWT secret, builds the PWA
 npm start                   # http://localhost:4000
 ```
 
