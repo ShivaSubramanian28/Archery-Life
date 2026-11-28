@@ -29,8 +29,11 @@ export function createApp() {
           imgSrc: ["'self'", 'data:'],
           connectSrc: ["'self'"],
           workerSrc: ["'self'"],
+          // only safe when the site is actually served over HTTPS; on a plain-HTTP LAN address it breaks asset loading
+          upgradeInsecureRequests: config.httpsOnly ? [] : null,
         },
       },
+      strictTransportSecurity: config.httpsOnly,
     }),
   );
   app.use(cors({ origin: config.clientOrigin, credentials: false }));

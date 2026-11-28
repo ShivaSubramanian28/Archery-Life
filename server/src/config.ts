@@ -17,6 +17,8 @@ export const config = {
   isProd,
   isTest: env.NODE_ENV === 'test' || !!env.VITEST,
   port: Number(env.PORT ?? 4000),
+  /** set when served over HTTPS (behind TLS): enables HSTS and upgrade-insecure-requests. Leave off for plain-HTTP LAN use. */
+  httpsOnly: env.HTTPS_ONLY === 'true',
   mongoUri: env.MONGODB_URI || '',
   jwtSecret: env.JWT_SECRET || 'dev-insecure-secret',
   jwtExpiresIn: env.JWT_EXPIRES_IN || '7d',
